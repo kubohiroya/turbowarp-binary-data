@@ -45,7 +45,7 @@ Only load generated extension code that you trust. Unsandboxed extensions run wi
 ## Installation
 
 ```bash
-pnpm add @kubohiroya/turbowarp-binary-data@0.7.2
+pnpm add @kubohiroya/turbowarp-binary-data@0.7.3
 ```
 
 For local development:
