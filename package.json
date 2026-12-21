@@ -47,7 +47,7 @@
   "scripts": {
     "dev": "vite build --watch",
     "typecheck": "tsc --noEmit",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-samples.mjs --variant",
     "lint": "eslint src tests scripts vite.config.ts eslint.config.ts",
     "test": "vitest run",
     "docs": "node scripts/generate-readme.ts",
@@ -81,6 +81,17 @@
     "resourceDeclaration": {
       "schemaVersion": 1,
       "resources": []
-    }
+    },
+    "catalog": [
+      {
+        "artifact": "dist/binary-data.js",
+        "variants": [
+          "dist/binary-data.startup-flags.js"
+        ],
+        "dependencies": [
+          "kubohiroyanameddata"
+        ]
+      }
+    ]
   }
 }

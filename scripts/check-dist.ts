@@ -11,7 +11,7 @@ interface Manifest {
 
 const repositoryRoot = fileURLToPath(new URL('..', import.meta.url));
 const distUrl = new URL('../dist/', import.meta.url);
-const expectedFiles = ['binary-data.js', 'extension-manifest.json'];
+const expectedFiles = ['binary-data.js', 'binary-data.startup-flags.js', 'extension-manifest.json'];
 const files = (await readdir(distUrl)).sort();
 
 if (JSON.stringify(files) !== JSON.stringify(expectedFiles)) {
@@ -38,6 +38,11 @@ if (process.env.CI === 'true' || process.env.CHECK_TRACKED_DIST === 'true') {
     {cwd: repositoryRoot}
   );
   if (stdout.length > 0) throw new Error(`Generated dist files are not committed and up to date:\n${stdout}`);
+}
+
+const variant = await readFile(new URL('binary-data.startup-flags.js', distUrl), 'utf8');
+if (!variant.startsWith('// Name: ') || !variant.includes('// ID: kubohiroyabinarydata\n') || !variant.includes(bundle)) {
+  throw new Error('dist/binary-data.startup-flags.js must be the bundle wrapped with its startup flags.');
 }
 
 process.stdout.write(`Validated generated dist files in ${repositoryRoot}.\n`);
