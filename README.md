@@ -12,9 +12,9 @@ A TurboWarp extension for project-scoped named binary values and replayable raw 
 
 ## Runnable sample
 
-[**Open the demo in TurboWarp Editor**](https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-binary-data%2Fsamples%2Futf8-byte-count.sb3) · [Download the SB3](https://kubohiroya.github.io/turbowarp-binary-data/samples/utf8-byte-count.sb3)
+[**Open the demo in TurboWarp Plus Editor**](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-binary-data%2Fsamples%2Futf8-byte-count.sb3) · [Download the SB3](https://kubohiroya.github.io/turbowarp-binary-data/samples/utf8-byte-count.sb3)
 
-Select **Run without sandbox**, then **Allow**, and click the green flag.
+Click the green flag.
 The sample stores `Hello` with `createUtf8` and shows that `byteLength` is 5 and the MIME type is the one given.
 Hello uses 5 UTF-8 bytes; MIME is text/plain; charset=utf-8.
 
