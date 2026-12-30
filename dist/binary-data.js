@@ -3,6 +3,9 @@
 // Description: Store named binary data and expose immutable raw body snapshots.
 // By: Hiroya Kubo
 // License: MPL-2.0
+// Version: 0.7.5
+// Package: @kubohiroya/turbowarp-binary-data
+// Repository: https://github.com/kubohiroya/turbowarp-binary-data
 
 (function (Scratch) {
   'use strict';
