@@ -11,7 +11,7 @@ interface Manifest {
 
 const repositoryRoot = fileURLToPath(new URL('..', import.meta.url));
 const distUrl = new URL('../dist/', import.meta.url);
-const expectedFiles = ['binary-data.js', 'binary-data.startup-flags.js', 'extension-manifest.json'];
+const expectedFiles = ['binary-data.js', 'binary-data.startup-flags.js', 'extension-manifest.json', 'extension-package.json'];
 const files = (await readdir(distUrl)).sort();
 
 if (JSON.stringify(files) !== JSON.stringify(expectedFiles)) {
